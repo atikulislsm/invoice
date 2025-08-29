@@ -39,14 +39,6 @@ class InvoicePage extends StatelessWidget {
     final formattedDate = DateFormat('dd/MM/yyyy').format(transactionDate);
 
     return Scaffold(
-      appBar: AppBar(
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.print),
-            onPressed: () => _printInvoice(context),
-          )
-        ],
-      ),
       body: RepaintBoundary(
         key: _invoiceKey,
         child: Padding(
@@ -60,22 +52,54 @@ class InvoicePage extends StatelessWidget {
               child: ListView(
                 children: [
                   // Header
-                  Center(
-                    child: Column(
-                      children: [
-                        // const Text("MOHASAGOR IT Solutions",
-                        //     style: TextStyle(
-                        //         fontSize: 20, fontWeight: FontWeight.bold)),
-                        Image.asset('assets/images/mohasagor.png'),
-                        const SizedBox(height: 4),
-                        const Text("House-08 (5th floor), Mirpur-10, Dhaka"),
-                        const Text("Mobile: +8801814801801"),
-                        const Text("boost.mohasagorit.solutions"),
-                        const SizedBox(height: 16),
-                        Text("Invoice",
-                            style: Theme.of(context).textTheme.titleLarge),
-                      ],
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        children: [
+                          // Logo in the center
+                          Row(
+                            children: [
+                              Image.asset(
+                                'assets/images/mohasagor.png',
+                                height: 60,
+                                fit: BoxFit.contain,
+                              ),
+                            ],
+                          ),
+                          Spacer(),
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.print, size: 28, color: Colors.black),
+                                onPressed: () => _printInvoice(context), // same method
+                              ),
+                            ],
+                          )
+                          // keeps symmetry
+
+                        ],
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      // Company info
+                      const SizedBox(height: 4),
+                      const Text("House-08 (5th floor), Mirpur-10, Dhaka"),
+                      const Text("Mobile: +8801814801801"),
+                      const Text("boost.mohasagorit.solutions"),
+
+                      const SizedBox(height: 16),
+
+                      // Invoice title
+                      Text(
+                        "INVOICE",
+                        style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
 
